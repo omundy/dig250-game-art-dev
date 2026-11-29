@@ -108,6 +108,28 @@ A character texture atlas, and its corresponding normal map texture atlas
 
 
 
+## Why does my art look pixelated in Unity? (Layered files and texture size)
+
+When you import a layered Photoshop file (.psb) as sprites, Unity doesn't keep the layers as separate images. It packs every layer into one texture, side by side, like pieces on a sheet. That texture has a Max Size (2048 × 2048 by default). If the layers don't all fit, Unity shrinks the whole sheet until they do, and every layer gets smaller by the same amount.
+
+Example. A 2048 × 2048 snow scene had ten layers: sky, landscape, several snow layers, two fog ("whiteout") layers, and a small North Pole. The snow and fog layers each cover the whole canvas, so the sheet needed room for about ten full-size images. To fit them into one 2048 texture, Unity imported everything at a quarter of its width and height. The soft snow and fog still looked fine. The pole, the one small, sharp detail, came in at 122 × 83 pixels and looked blocky when shown large on screen.
+
+### How to spot it
+
+- Select the file and compare the size of the imported texture with your canvas in Photoshop.
+- Open the Sprite Editor and compare a layer's size with the same layer in Photoshop.
+- Check Pixels Per Unit. If Unity has quietly changed it (here from 100 to 25), the file was scaled down to fit.
+
+### Best practices
+
+1. Count the full-canvas layers. Each layer that covers the whole canvas costs as much space as a full image, even if it's mostly transparent. Crop layers to their content wherever the art allows.
+1. Keep the bulk apart from the detail. Soft, blurry or repeating layers (fog, snow, sky gradients, clouds) still look good at lower resolution. Small, sharp focal pieces (a character's face, a sign, a pole) don't. Export the focal piece as its own image at full resolution, on the same canvas size so it lines up.
+1. Make repeating things small and repeat them. Falling snow or a scrolling background doesn't need a giant canvas. Make one tile that repeats cleanly and move copies of it.
+1. Size art for the screen. Work out how many pixels the art will actually cover on the target device. Pixels beyond that are wasted memory; far fewer will look soft or blocky.
+1. Raising Max Size is a trade-off, not a free fix. Going from 2048 to 4096 doubles the resolution, but uses four times the memory and download size. On phones, prefer steps 1–3 first.
+1. Check after every import. Compare the imported size to the source each time you add layers. A file that fit yesterday can shrink silently when one more full-canvas layer is added.
+
+
 
 ### Sources
 * [Unity Manual](https://docs.unity3d.com/Manual/index.html) and [Unity Scripting Reference](https://docs.unity3d.com/ScriptReference/index.html)
