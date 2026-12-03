@@ -5,6 +5,11 @@
 ## Reference Sheet - Unity - Building to Android
 
 
+### Warning
+
+⚠️ Active Input Handling cannot be set to BOTH
+
+
 
 ### Steps
 
